@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Happy Birthday Surprise</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg-1: #0e1f1b;
+			--bg-2: #1d3a31;
+			--accent-1: #ffd36e;
+			--accent-2: #ff8b6b;
+			--text: #f6f6ee;
+			--card: rgba(255, 255, 255, 0.08);
+			--line: rgba(255, 255, 255, 0.22);
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			min-height: 100vh;
+			font-family: "Manrope", sans-serif;
+			color: var(--text);
+			background: radial-gradient(circle at 20% 10%, #2a5c4f 0%, var(--bg-1) 35%),
+									linear-gradient(135deg, var(--bg-1), var(--bg-2));
+			overflow-x: hidden;
+			position: relative;
+		}
+
+		.glow {
+			position: fixed;
+			width: 28rem;
+			height: 28rem;
+			border-radius: 50%;
+			filter: blur(80px);
+			opacity: 0.3;
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		.glow.one {
+			background: #ffcf6b;
+			top: -8rem;
+			right: -6rem;
+		}
+
+		.glow.two {
+			background: #ff7f8e;
+			bottom: -10rem;
+			left: -6rem;
+		}
+
+		.container {
+			position: relative;
+			z-index: 2;
+			width: min(1100px, 92vw);
+			margin: 0 auto;
+			min-height: 100vh;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 2rem;
+			align-items: center;
+			padding: 2.4rem 0;
+		}
+
+		.left {
+			animation: fadeInUp 900ms ease-out;
+		}
+
+		.tag {
+			display: inline-block;
+			font-weight: 700;
+			font-size: 0.82rem;
+			text-transform: uppercase;
+			letter-spacing: 0.12em;
+			color: #ffe4a8;
+			border: 1px solid var(--line);
+			background: rgba(0, 0, 0, 0.12);
+			padding: 0.55rem 1rem;
+			border-radius: 999px;
+			margin-bottom: 1.1rem;
+		}
+
+		h1 {
+			font-family: "Playfair Display", serif;
+			font-size: clamp(2.1rem, 5vw, 4.4rem);
+			line-height: 1.04;
+			margin-bottom: 1rem;
+			text-wrap: balance;
+		}
+
+		.highlight {
+			color: var(--accent-1);
+			text-shadow: 0 0 28px rgba(255, 211, 110, 0.2);
+		}
+
+		p {
+			font-size: 1.03rem;
+			line-height: 1.7;
+			color: #e8f0ec;
+			max-width: 54ch;
+			margin-bottom: 1.5rem;
+		}
+
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.8rem;
+		}
+
+		.btn {
+			appearance: none;
+			border: none;
+			border-radius: 14px;
+			font-weight: 700;
+			font-size: 0.98rem;
+			letter-spacing: 0.01em;
+			text-decoration: none;
+			color: #1b1812;
+			background: linear-gradient(135deg, #ffd36e, #ff9f6e);
+			padding: 0.9rem 1.2rem;
+			box-shadow: 0 12px 30px rgba(255, 144, 108, 0.28);
+			transition: transform 180ms ease, box-shadow 180ms ease;
+		}
+
+		.btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 18px 30px rgba(255, 144, 108, 0.34);
+		}
+
+		.btn.secondary {
+			color: #f6f6ee;
+			background: transparent;
+			border: 1px solid rgba(255, 255, 255, 0.24);
+			box-shadow: none;
+		}
+
+		.right {
+			display: grid;
+			justify-items: center;
+			animation: fadeInUp 1.1s ease-out;
+		}
+
+		.photo-wrap {
+			width: min(460px, 100%);
+			aspect-ratio: 4 / 5;
+			border-radius: 1.6rem;
+			overflow: hidden;
+			border: 1px solid rgba(255, 255, 255, 0.3);
+			box-shadow: 0 22px 55px rgba(0, 0, 0, 0.34);
+			position: relative;
+			background: #172b25;
+		}
+
+		.photo-wrap img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transform: scale(1.03);
+		}
+
+		.photo-wrap::after {
+			content: "Queen of Today";
+			position: absolute;
+			left: 1rem;
+			bottom: 1rem;
+			background: rgba(10, 13, 12, 0.6);
+			border: 1px solid rgba(255, 255, 255, 0.26);
+			border-radius: 999px;
+			padding: 0.35rem 0.8rem;
+			font-size: 0.77rem;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+
+		#petals {
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			z-index: 1;
+			overflow: hidden;
+		}
+
+		.petal {
+			position: absolute;
+			width: 10px;
+			height: 10px;
+			border-radius: 2px 8px;
+			opacity: 0.75;
+			animation: fall linear forwards;
+		}
+
+		@keyframes fall {
+			from {
+				transform: translateY(-12vh) rotate(0deg);
+			}
+			to {
+				transform: translateY(112vh) rotate(440deg);
+			}
+		}
+
+		@keyframes fadeInUp {
+			from {
+				opacity: 0;
+				transform: translateY(20px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@media (max-width: 900px) {
+			.container {
+				grid-template-columns: 1fr;
+				gap: 1.4rem;
+				padding: 1.4rem 0 2.2rem;
+			}
+
+			.left {
+				order: 2;
+			}
+
+			.right {
+				order: 1;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="glow one"></div>
+	<div class="glow two"></div>
+	<div id="petals"></div>
+
+	<main class="container">
+		<section class="left">
+			<span class="tag">Special Day Celebration</span>
+			<h1>Happy Birthday <span class="highlight">To You</span></h1>
+			<p>
+				Today is all about your smile and the happiness you bring into every moment.
+				This surprise page is made just for your birthday, with beautiful memories and warm wishes.
+			</p>
+			<div class="actions">
+				<a class="btn" href="gallery.html">Open The Surprise</a>
+				<a class="btn secondary" href="quotes.html">Read My Quotes</a>
+			</div>
+		</section>
+
+		<section class="right">
+			<div class="photo-wrap">
+				<img src="images/WhatsApp Image 2026-03-26 at 9.34.13 AM.jpeg" alt="Birthday girl portrait">
+			</div>
+		</section>
+	</main>
+
+	<script>
+		const petalsHost = document.getElementById("petals");
+		const petalColors = ["#ffd36e", "#ff8b6b", "#f7df9f", "#ffc7a7"];
+
+		function spawnPetal() {
+			const petal = document.createElement("span");
+			petal.className = "petal";
+			petal.style.left = `${Math.random() * 100}vw`;
+			petal.style.background = petalColors[Math.floor(Math.random() * petalColors.length)];
+			petal.style.animationDuration = `${4 + Math.random() * 4}s`;
+			petal.style.opacity = `${0.4 + Math.random() * 0.5}`;
+			petal.style.transform = `scale(${0.6 + Math.random()})`;
+			petalsHost.appendChild(petal);
+
+			setTimeout(() => {
+				petal.remove();
+			}, 8500);
+		}
+
+		setInterval(spawnPetal, 260);
+	</script>
+</body>
+</html>
